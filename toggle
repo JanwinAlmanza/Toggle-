@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light & Dark Mode Toggle</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+   
+    body.light {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    
+    body.dark {
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+      background: #6200ea;
+      color: white;
+   
+    }
+
+    button:hover {
+      background: #3700b3;
+    }
+  </style>
+</head>
+<body class="light">
+  <div class="container">
+    <h1 id="mode-text">Light Mode</h1>
+    <button id="toggle-btn">Turn Dark Mode</button>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("toggle-btn");
+    const modeText = document.getElementById("mode-text");
+    const body = document.body;1
+
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      body.classList.toggle("light");
+
+      if (body.classList.contains("dark")) {
+        modeText.textContent = "Dark Mode";
+        toggleBtn.textContent = "Turn Light Mode";
+      } else {
+        modeText.textContent = "Light Mode";
+        toggleBtn.textContent = "Turn Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>
